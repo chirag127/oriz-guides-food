@@ -1,0 +1,15 @@
+---
+import FoodLayout from '@/layouts/FoodLayout.astro'
+import { withHubBasePath } from '@/lib/routes'
+---
+<FoodLayout title="Guide not found" noindex>
+  <div class="mx-auto max-w-lg py-16 text-center">
+    <p class="text-sm font-semibold uppercase tracking-wide text-muted-foreground">404</p>
+    <h1 class="mt-2 text-2xl font-bold">Guide not found</h1>
+    <p class="mt-2 text-muted-foreground">The food guide or category you asked for does not exist at this address.</p>
+    <p class="mt-6 flex justify-center gap-3">
+      <a href={withHubBasePath('/')} class="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground">All food guides</a>
+      <a href="https://oriz.in/blog/" class="rounded-md border px-4 py-2 text-sm font-medium">All Oriz blogs</a>
+    </p>
+  </div>
+</FoodLayout>

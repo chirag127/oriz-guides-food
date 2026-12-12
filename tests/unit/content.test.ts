@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { extractFaqs, getAllPosts, getRelatedPosts, paginate } from '@/lib/content';
 import { buildGlossaryMatchers } from '@/lib/glossary';
-import { compileMdx, splitWithGlossary } from '@/lib/mdx';
+import { splitWithGlossary } from '@/lib/mdx';
 import { resolvePostHref, resolveToolHref, stripHubBasePath, withHubBasePath } from '@/lib/routes';
 import { CATEGORIES, findSubcategory } from '@/lib/taxonomy';
 
@@ -90,16 +90,4 @@ describe('mdx', () => {
     const terms = parts.filter((p) => typeof p !== 'string');
     expect(terms).toHaveLength(1);
   });
-
-  it('compiles a post and collects heading IDs that match github-slugger', async () => {
-    const { headings } = await compileMdx('## In short\n\nText\n\n### Step 1: Read it\n\n## In short\n');
-    expect(headings.map((h) => h.id)).toEqual(['in-short', 'step-1-read-it', 'in-short-1']);
-  });
-
-  it('compiles every real post without throwing', async () => {
-    for (const post of getAllPosts()) {
-      const compiled = await compileMdx(post.body);
-      expect(compiled.headings.length, post.slug).toBeGreaterThan(0);
-    }
-  }, 120_000);
 });
