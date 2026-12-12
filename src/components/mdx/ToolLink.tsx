@@ -1,3 +1,5 @@
+import { Badge } from '@chirag127/oriz-shell/ui/badge';
+import { buttonVariants } from '@chirag127/oriz-shell/ui/button';
 import { ArrowUpRight } from 'lucide-react';
 import { resolveToolHref } from '@/lib/routes';
 
@@ -15,12 +17,12 @@ export function ToolLink({ app, tool, label }: ToolLinkProps) {
       <a
         href={href}
         data-plain-link="true"
-        className="group inline-flex w-full items-center justify-between gap-3 rounded-lg border border-border bg-card px-4 py-3 text-sm font-medium text-card-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:w-auto"
+        className={`${buttonVariants({ variant: 'outline', size: 'lg' })} group h-auto w-full justify-between py-3 sm:w-auto`}
       >
         <span>
-          <span className="mr-2 rounded bg-secondary px-1.5 py-0.5 text-xs font-semibold uppercase tracking-wide text-secondary-foreground">
+          <Badge variant="secondary" className="mr-2 uppercase tracking-wide">
             Tool
-          </span>
+          </Badge>
           {label}
         </span>
         <ArrowUpRight

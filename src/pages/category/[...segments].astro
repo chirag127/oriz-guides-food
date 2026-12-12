@@ -1,4 +1,6 @@
 ---
+import { buttonVariants } from '@chirag127/oriz-shell/ui/button'
+import { Card, CardContent, CardDescription, CardTitle } from '@chirag127/oriz-shell/ui/card'
 import PostCard from '@/components/PostCard.astro'
 import Pagination from '@/components/Pagination.astro'
 import FoodLayout from '@/layouts/FoodLayout.astro'
@@ -41,7 +43,8 @@ const crumbsLd = [
   { name: category.title, url: `${SITE_URL}category/${category.slug}/` },
   ...(sub ? [{ name: sub.title, url: `${SITE_URL}category/${category.slug}/${sub.slug}/` }] : []),
 ]
-const chip = 'rounded-md border px-2.5 py-1 text-sm font-medium'
+const chipOn = buttonVariants({ variant: 'default', size: 'sm' })
+const chipOff = buttonVariants({ variant: 'outline', size: 'sm' })
 const toc = [{ id: 'guides', label: 'Guides' }]
 ---
 <FoodLayout title={`${name}${suffix}`} description={sub ? `Guides on ${sub.title.toLowerCase()} in ${category.title.toLowerCase()} on Oriz Food & Cooking.` : category.description}
@@ -50,20 +53,22 @@ const toc = [{ id: 'guides', label: 'Guides' }]
   <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">{name}{suffix}</h1>
   <p class="mt-2 text-lg text-muted-foreground">{sub ? `Guides on ${sub.title.toLowerCase()} under ${category.title}.` : category.description}</p>
   <nav aria-label="Subcategories" class="mt-4 flex flex-wrap gap-2">
-    <a href={withHubBasePath(categoryPath(category.slug))} aria-current={!sub ? 'page' : undefined} class:list={[chip, !sub ? 'border-primary bg-primary text-primary-foreground' : 'bg-background text-muted-foreground hover:bg-muted']}>All ({getPostsByCategory(category.slug).length})</a>
+    <a href={withHubBasePath(categoryPath(category.slug))} aria-current={!sub ? 'page' : undefined} class={!sub ? chipOn : chipOff}>All ({getPostsByCategory(category.slug).length})</a>
     {category.subcategories.map((s) => {
       const n = subCounts.get(`${category.slug}/${s.slug}`) ?? 0
       const active = sub?.slug === s.slug
-      return <a href={withHubBasePath(subcategoryPath(category.slug, s.slug))} aria-current={active ? 'page' : undefined} class:list={[chip, active ? 'border-primary bg-primary text-primary-foreground' : 'bg-background text-muted-foreground hover:bg-muted']}>{s.title}{n > 0 ? ` (${n})` : ''}</a>
+      return <a href={withHubBasePath(subcategoryPath(category.slug, s.slug))} aria-current={active ? 'page' : undefined} class={active ? chipOn : chipOff}>{s.title}{n > 0 ? ` (${n})` : ''}</a>
     })}
   </nav>
   <h2 id="guides" class="sr-only">Guides</h2>
   {paged.items.length === 0 ? (
-    <div class="mt-6 rounded-lg border border-dashed bg-muted/30 p-8 text-center">
-      <p class="font-medium">No guides published in this section yet.</p>
-      <p class="mt-1 text-sm text-muted-foreground">New food and cooking guides are added regularly.</p>
-      <a href={withHubBasePath('/')} class="mt-4 inline-block rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground">All food guides</a>
-    </div>
+    <Card className="mt-6 border border-dashed bg-muted/30 text-center">
+      <CardContent className="items-center py-2">
+        <CardTitle>No guides published in this section yet.</CardTitle>
+        <CardDescription>New food and cooking guides are added regularly.</CardDescription>
+        <a href={withHubBasePath('/')} class={buttonVariants({ variant: 'default' })}>All food guides</a>
+      </CardContent>
+    </Card>
   ) : (
     <ul class="mt-6 grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr))]">
       {paged.items.map((p) => <li><PostCard post={p} /></li>)}

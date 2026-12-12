@@ -1,3 +1,4 @@
+import { Badge } from '@chirag127/oriz-shell/ui/badge';
 import { type ReactNode, useEffect, useId, useRef, useState } from 'react';
 
 export interface GlossaryTermProps {
@@ -55,9 +56,7 @@ export function GlossaryTerm({ term, definition, category, children }: GlossaryT
         >
           <span className="mb-1 flex items-center justify-between gap-2">
             <strong className="text-sm font-semibold text-foreground">{term}</strong>
-            <span className="rounded bg-secondary px-1.5 py-0.5 text-[11px] text-secondary-foreground">
-              {category}
-            </span>
+            <Badge variant="secondary">{category}</Badge>
           </span>
           <span className="block text-muted-foreground">{definition}</span>
         </span>
